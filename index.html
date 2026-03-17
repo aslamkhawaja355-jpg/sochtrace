@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SochTrace AI | Intelligence Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for generic icons without npm -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar glass-panel">
+            <div class="logo-container">
+                <i class="fa-solid fa-brain nav-icon" style="color: var(--primary)"></i>
+                <h1 class="logo-text text-gradient">SochTrace AI</h1>
+            </div>
+
+            <div class="nav-links">
+                <div class="nav-item active" data-tab="analysis">
+                    <i class="fa-solid fa-dna nav-icon"></i>
+                    <span>Core Analysis</span>
+                    <i class="fa-solid fa-chevron-right chevron"></i>
+                </div>
+                <div class="nav-item" data-tab="assistant">
+                    <i class="fa-regular fa-message nav-icon"></i>
+                    <span>Thought Assistant</span>
+                    <i class="fa-solid fa-chevron-right chevron"></i>
+                </div>
+                <div class="nav-item" data-tab="temporal">
+                    <i class="fa-solid fa-clock-rotate-left nav-icon"></i>
+                    <span>Temporal Track</span>
+                    <i class="fa-solid fa-chevron-right chevron"></i>
+                </div>
+                <div class="nav-item" data-tab="network">
+                    <i class="fa-solid fa-network-wired nav-icon"></i>
+                    <span>Belief Network</span>
+                    <i class="fa-solid fa-chevron-right chevron"></i>
+                </div>
+                <div class="nav-item" data-tab="gamification">
+                    <i class="fa-solid fa-trophy nav-icon"></i>
+                    <span>My Wisdom</span>
+                    <i class="fa-solid fa-chevron-right chevron"></i>
+                </div>
+            </div>
+
+            <div class="stats-panel glass-panel">
+                <p class="stats-label">Wisdom Score</p>
+                <div class="stats-score text-gradient" id="wisdomScore">8,420</div>
+                <div class="stats-flex mt-2">
+                    <span id="streakCount">🔥 14 Streak</span>
+                    <span id="shiftCount">✨ 3 Shifts</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Analysis View -->
+            <div class="tab-pane active" id="view-analysis">
+                <header class="header glass-panel">
+                    <div>
+                        <h2 class="view-title">Core Analysis Engine</h2>
+                        <p class="view-subtitle">Semantic comparison & meaning shift detection.</p>
+                    </div>
+                    <div class="dna-container">
+                        <div class="dna-strand"></div>
+                    </div>
+                </header>
+
+                <div class="grid-layout">
+                    <!-- Input Section -->
+                    <div class="glass-panel p-6 flex-col gap-4 relative">
+                        <h3 class="section-title">
+                            <i class="fa-solid fa-clock-rotate-left" style="color: var(--muted)"></i> 
+                            Tracing Evolution
+                        </h3>
+                        
+                        <div class="input-group">
+                            <label>Past Thought</label>
+                            <textarea id="oldThought" class="glass-input">I must never show weakness; success requires absolute certainty and rigid discipline.</textarea>
+                        </div>
+
+                        <div class="merge-icon-wrapper">
+                            <div class="merge-icon">
+                                <i class="fa-solid fa-code-merge" style="color: var(--secondary)"></i>
+                            </div>
+                        </div>
+
+                        <div class="input-group mt-2">
+                            <label>Present Thought</label>
+                            <textarea id="newThought" class="glass-input">True strength involves vulnerability. Embracing uncertainty allows for adaptability and deeper connections.</textarea>
+                        </div>
+
+                        <button id="analyzeBtn" class="btn-primary mt-auto">
+                            <i class="fa-solid fa-brain"></i> 
+                            <span>Analyze Evolution</span>
+                        </button>
+                    </div>
+
+                    <!-- Results Section -->
+                    <div class="glass-panel p-6 scrollable">
+                        <div id="emptyState" class="empty-state">
+                            <i class="fa-solid fa-network-wired empty-icon"></i>
+                            <p>Enter your thoughts and trace how your meaning has shifted across time.</p>
+                        </div>
+                        
+                        <div id="resultsState" class="results-state hidden">
+                            <div class="shift-card">
+                                <h4>Primary Meaning Shift</h4>
+                                <p id="resMeaningShift">Evolution from rigid certainty to contextual understanding.</p>
+                            </div>
+
+                            <div class="metrics-grid">
+                                <div class="metric-card">
+                                    <div class="metric-title">
+                                        <i class="fa-solid fa-arrow-trend-up" style="color: var(--secondary)"></i>
+                                        <h5>New Dimensions</h5>
+                                    </div>
+                                    <ul id="resNewDimensions"></ul>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-title">
+                                        <i class="fa-solid fa-ghost" style="color: var(--muted)"></i>
+                                        <h5>Lost Nuances</h5>
+                                    </div>
+                                    <ul id="resLostNuances"></ul>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-title">
+                                        <i class="fa-solid fa-triangle-exclamation" style="color: var(--tertiary)"></i>
+                                        <h5>Contradictions</h5>
+                                    </div>
+                                    <ul id="resContradictions"></ul>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-title">
+                                        <i class="fa-solid fa-scale-balanced" style="color: var(--primary)"></i>
+                                        <h5>Cognitive Biases</h5>
+                                    </div>
+                                    <ul id="resBiases"></ul>
+                                </div>
+                            </div>
+
+                            <div class="timeline-container mt-4">
+                                <h4>Semantic Drift Timeline</h4>
+                                <div class="timeline" id="resTimeline"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assistant View -->
+            <div class="tab-pane" id="view-assistant">
+                <div class="center-content">
+                    <div class="glass-panel p-8 auth-dialog">
+                        <div class="circle-icon">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <h2>AI Thought Assistant</h2>
+                        <p class="text-muted">Socratic guide, bias detector, and devil's advocate.</p>
+                        <div class="scan-line-container my-4">
+                            <div class="scan-line"></div>
+                        </div>
+                        <p class="text-sm">Initiate Core Analysis first to unlock synthesis.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Temporal View -->
+            <div class="tab-pane" id="view-temporal">
+                <div class="center-content">
+                    <div class="glass-panel p-8 text-center text-muted">
+                        <h2>Temporal Track</h2>
+                        <p>Time-capsule memory matching & predictive trajectory logic.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Network View -->
+            <div class="tab-pane" id="view-network">
+                <div class="center-content">
+                    <div class="glass-panel p-8 text-center text-muted">
+                        <h2>Belief Network</h2>
+                        <p>Constellation maps and conviction heat zones.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gamification View -->
+            <div class="tab-pane" id="view-gamification">
+                <div class="center-content">
+                    <div class="glass-panel p-8 text-center text-muted">
+                        <h2>My Wisdom</h2>
+                        <p>Insight streaks, paradigm shifts, and wisdom scoring metrics.</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
